@@ -92,6 +92,23 @@ def test_key_pairs_do_not_get_worse(t, s, model, name, ab):
     assert with_ > without, (name, without, with_)
 
 
+# Green is turned towards blue-green for strong deutan forms, which is close to
+# how deutans see pink. 0.6 and 0.85 are severities the profile test suggests.
+@pytest.mark.parametrize("t", ("protan", "deutan"))
+@pytest.mark.parametrize("s,model", [(0.5, "machado"), (0.6, "machado"), (0.65, "machado"), (0.7, "machado"),
+                                     (0.85, "machado"), (1.0, "machado"), (1.0, "vienot")])
+@pytest.mark.parametrize("name,base", [("full", PROTO), ("muted", MUTED)])
+def test_green_and_pink_stay_distinguishable(t, s, model, name, base):
+    green, pink = base[KEYS.index("green")], base[KEYS.index("pink")]
+
+    def distance(prof):
+        a, b = (seen(_snap(prof)(c), t, s, model) for c in (green, pink))
+        return float(np.linalg.norm(a - b))
+
+    without, with_ = distance(None), distance(Profile.default_for(t, s))
+    assert with_ >= 0.8 * without, (name, without, with_)
+
+
 # IEC 60445 cable colours (approximate sRGB of real insulation)
 IEC = {"braun": (110, 70, 40), "schwarz": (35, 35, 35), "grau": (125, 125, 125), "blau": (40, 80, 170),
        "gruen": (60, 150, 60), "gelb": (220, 200, 40)}

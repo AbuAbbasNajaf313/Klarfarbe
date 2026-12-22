@@ -208,6 +208,7 @@ export function defaultProfile(type = "deutan", severity = 0.5, options = {}) {
   } else {
     targets.red = T(0.0, 0.5);
     targets.green = T(60.0 * s ** 3, 0.62 + 0.08 * s);
+    targets.pink = T(0, Math.min(0.86, 0.39 + 0.6 * s));
     targets.purple = T(-10.0 * s, 0.55 + 0.1 * s);
   }
   let protect_skin = true;

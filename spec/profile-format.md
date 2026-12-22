@@ -22,7 +22,8 @@ Ein Profil enthält Software-Parameter, keine Diagnose. Weil `type` und `severit
     "brown":  { "hue_shift_deg": 0.0,   "min_lightness": 0.38, "min_chroma": null },
     "red":    { "hue_shift_deg": 0.0,   "min_lightness": 0.5,  "min_chroma": null },
     "green":  { "hue_shift_deg": 12.96, "min_lightness": 0.668, "min_chroma": null },
-    "purple": { "hue_shift_deg": -6.0,  "min_lightness": 0.61, "min_chroma": null }
+    "purple": { "hue_shift_deg": -6.0,  "min_lightness": 0.61, "min_chroma": null },
+    "pink":   { "hue_shift_deg": 0.0,   "min_lightness": 0.75, "min_chroma": null }
   }
 }
 ```
