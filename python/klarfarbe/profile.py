@@ -100,8 +100,11 @@ class Profile:
           lightness) and, for strong forms, turned past the deutan neutral hue
           (about 176 degrees Oklab) towards blue-green. The turn grows with
           severity cubed (7.5 degrees at 0.5, 60 at 1.0): a medium turn would
-          land green on the neutral hue, where it looks grey. Dark reds are
-          lifted to L 0.5.
+          land green on the neutral hue, where it looks grey. Above 0.6 the turn
+          crosses that hue, so green is lifted faster there. Dark reds are
+          lifted to L 0.5. Pink is lifted with severity (up to L 0.86): deutans
+          see blue-green and pink as nearly the same hue, so the two are
+          separated by lightness.
         - protan: red is turned towards orange, away from the protan neutral
           hue (about 11 degrees), and dark reds are lifted only to L 0.5: a
           stronger lift moves red onto the lightness of grey for protans.
@@ -120,7 +123,9 @@ class Profile:
             targets["purple"] = Target(hue_shift_deg=-10.0 * s, min_lightness=0.55 + 0.10 * s)
         else:
             targets["red"] = Target(hue_shift_deg=0.0, min_lightness=0.5)
-            targets["green"] = Target(hue_shift_deg=60.0 * s ** 3, min_lightness=0.62 + 0.08 * s)
+            green_l = max(0.62 + 0.08 * s, min(0.70, 0.56 + 0.18 * s))
+            targets["green"] = Target(hue_shift_deg=60.0 * s ** 3, min_lightness=green_l)
+            targets["pink"] = Target(min_lightness=min(0.86, 0.39 + 0.6 * s))
             targets["purple"] = Target(hue_shift_deg=-10.0 * s, min_lightness=0.55 + 0.10 * s)
         protect_skin = True
         if mode == "elektro":

@@ -16,7 +16,7 @@ In Europa sehen etwa acht Prozent der Männer Farben eingeschränkt, meist auf d
 5. **Hautton-Schutz:** Hauttöne bleiben im Standardmodus unverändert. Der Schutz ist ein Farbband, kein Hautdetektor: Er schützt auch Holz, Karton und viele Brauntöne.
 6. **Modus Elektro** (`--elektro`, Profilfeld `"mode": "elektro"`): Hautton-Schutz aus, die Aderfarben nach IEC 60445 (braun, schwarz, grau, blau, grün-gelb) werden stärker getrennt.
 
-Die Zieltöne sind mit simulierten Betrachtern (Machado et al. 2009, Viénot et al. 1999) so gewählt, dass kritische Farbpaare (Rot–Grün, Rot–Grau, Grün–Grau, schlechtestes Kategorie-Paar) für Protan und Deutan weiter auseinanderliegen als ohne Klarfarbe. `python/tests/test_benefit.py` prüft das. Das sind Modellwerte, keine Ergebnisse von Nutzertests.
+Die Zieltöne sind mit simulierten Betrachtern (Machado et al. 2009, Viénot et al. 1999) so gewählt, dass kritische Farbpaare (Rot–Grün, Rot–Grau, Grün–Grau, schlechtestes Kategorie-Paar) für Protan und Deutan weiter auseinanderliegen als ohne Klarfarbe. Grün–Rosa behält mindestens 80 % seines Abstands; dafür wird Rosa im Deutan-Profil mit steigender Stärke heller. `python/tests/test_benefit.py` prüft das. Das sind Modellwerte, keine Ergebnisse von Nutzertests.
 
 ## Zweck und Grenzen
 
@@ -67,7 +67,7 @@ python -m klarfarbe.cli image kabel.jpg kabel_klar.jpg --type deutan --elektro
 # LUT für Premiere, DaVinci Resolve, OBS exportieren (Standardgröße 64, --lut-size 2-256)
 python -m klarfarbe.cli cube klarfarbe_deutan.cube --type deutan
 
-# Tests (224, inklusive Abgleich Python ↔ JavaScript, braucht Node.js)
+# Tests (300, inklusive Abgleich Python ↔ JavaScript, braucht Node.js)
 pip install pytest && python -m pytest tests
 ```
 
