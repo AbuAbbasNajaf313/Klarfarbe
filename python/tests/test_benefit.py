@@ -92,6 +92,17 @@ def test_key_pairs_do_not_get_worse(t, s, model, name, ab):
     assert with_ > without, (name, without, with_)
 
 
+# The green target changes non-linearly with severity and passes the deutan
+# neutral hue on the way, so the severities in between are checked too.
+@pytest.mark.parametrize("t", ("protan", "deutan"))
+@pytest.mark.parametrize("s", (0.3, 0.4, 0.5, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0))
+@pytest.mark.parametrize("name,ab", [("red-grey", RED_GREY), ("green-grey", GREEN_GREY)])
+def test_grey_pairs_improve_at_every_severity(t, s, name, ab):
+    without = pair(None, t, s, "machado", ab)
+    with_ = pair(Profile.default_for(t, s), t, s, "machado", ab)
+    assert with_ > without + 0.001, (name, without, with_)
+
+
 # Green is turned towards blue-green for strong deutan forms, which is close to
 # how deutans see pink. 0.6 and 0.85 are severities the profile test suggests.
 @pytest.mark.parametrize("t", ("protan", "deutan"))

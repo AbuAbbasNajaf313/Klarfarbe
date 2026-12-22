@@ -67,7 +67,7 @@ python -m klarfarbe.cli image kabel.jpg kabel_klar.jpg --type deutan --elektro
 # LUT für Premiere, DaVinci Resolve, OBS exportieren (Standardgröße 64, --lut-size 2-256)
 python -m klarfarbe.cli cube klarfarbe_deutan.cube --type deutan
 
-# Tests (252, inklusive Abgleich Python ↔ JavaScript, braucht Node.js)
+# Tests (300, inklusive Abgleich Python ↔ JavaScript, braucht Node.js)
 pip install pytest && python -m pytest tests
 ```
 
